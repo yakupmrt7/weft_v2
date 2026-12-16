@@ -1,0 +1,17 @@
+[package]
+name = "weft-bench"
+description = "Load generator and tokio/hyper baseline for comparing against weft."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+weft-runtime = { path = "../weft-runtime" }
+weft-http = { path = "../weft-http" }
+# tokio + hyper baseline is added in milestone 6 (benchmark-only, never used by the runtime).
+
+[lints]
+workspace = true

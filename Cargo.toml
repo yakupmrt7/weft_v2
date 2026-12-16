@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/weft-runtime",
+    "crates/weft-http",
+    "crates/weft-bench",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/yakupmrt7/weft_v2"
+rust-version = "1.80"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+debug = 1          # keep symbols for perf/flamegraphs
+codegen-units = 1
+lto = "thin"
+
+[profile.bench]
+inherits = "release"

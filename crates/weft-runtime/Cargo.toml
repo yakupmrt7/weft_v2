@@ -1,0 +1,17 @@
+[package]
+name = "weft-runtime"
+description = "A from-scratch async runtime: work-stealing scheduler, epoll reactor, timers, sync primitives."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+libc = "0.2.191"
+# Intentionally empty: the runtime uses only `std` (plus `libc` once the reactor lands).
+
+[dev-dependencies]
+
+[lints]
+workspace = true
